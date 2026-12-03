@@ -1,13 +1,10 @@
 import java.util.Scanner;
 
-/**
- * Modul 1: Queue (FIFO - First-In, First-Out)
- * Mengelola antrian truk kargo yang tiba di loading dock gudang secara adil.
- * Implementasi manual menggunakan Singly Linked List (front & rear pointer).
- */
+// Mengelola antrian truk kargo yang tiba di loading dock gudang secara adil.
+// Implementasi manual menggunakan Singly Linked List (front & rear pointer).
 public class CargoDockQueue {
 
-    /** Node yang merepresentasikan satu truk kargo dalam antrian. */
+    // Node yang merepresentasikan satu truk kargo dalam antrian.
     private static class TruckNode {
         int queueNumber;
         String plateNumber;
@@ -34,7 +31,7 @@ public class CargoDockQueue {
         enqueue("D 4421 KRG", "Bahan Pangan", "Andi");
     }
 
-    /** Menambahkan truk baru ke belakang antrian (O(1)). */
+    // Menambahkan truk baru ke belakang antrian
     public static void enqueue(String plateNumber, String cargoType, String driverName) {
         TruckNode newNode = new TruckNode(nextQueueNumber++, plateNumber, cargoType, driverName);
         if (rear == null) {
@@ -47,7 +44,7 @@ public class CargoDockQueue {
         size++;
     }
 
-    /** Memproses & mengeluarkan truk paling depan dari antrian (O(1)). */
+    // Memproses & mengeluarkan truk paling depan dari antrian
     public static TruckNode dequeue() {
         if (isEmpty()) {
             return null;
@@ -62,7 +59,7 @@ public class CargoDockQueue {
         return served;
     }
 
-    /** Melihat truk paling depan tanpa mengeluarkannya dari antrian (O(1)). */
+    // Melihat truk paling depan tanpa mengeluarkannya dari antrian
     public static TruckNode peek() {
         return front;
     }
@@ -90,22 +87,16 @@ public class CargoDockQueue {
         }
     }
 
-    /**
-     * Entry method yang dipanggil oleh Main.java.
-     * JANGAN ubah nama class dan signature method ini.
-     */
     public static void run(Scanner scanner) {
         boolean back = false;
         while (!back) {
-            System.out.println("\n----------------------------------------------------------");
-            System.out.println("  MODUL 1: ANTRIAN TRUK LOADING DOCK (QUEUE - FIFO)");
-            System.out.println("----------------------------------------------------------");
-            System.out.println("1. Tambah Truk Masuk Antrian (Enqueue)");
-            System.out.println("2. Proses Bongkar Truk Terdepan (Dequeue)");
-            System.out.println("3. Lihat Truk Terdepan (Peek)");
+            System.out.println("\nANTRIAN TRUK LOADING DOCK");
+            System.out.println("1. Tambah Truk Masuk Antrian");
+            System.out.println("2. Proses Bongkar Truk Terdepan");
+            System.out.println("3. Lihat Truk Terdepan");
             System.out.println("4. Tampilkan Semua Antrian");
             System.out.println("0. Kembali ke Menu Utama");
-            System.out.print("Pilih aksi (0-4): ");
+            System.out.print("Pilih menu: ");
 
             String input = scanner.nextLine().trim();
             switch (input) {
@@ -154,7 +145,7 @@ public class CargoDockQueue {
         }
     }
 
-    /** Disediakan agar modul ini dapat diuji mandiri dengan `java CargoDockQueue`. */
+    // Untuk keperluan test run
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
             run(scanner);

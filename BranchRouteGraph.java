@@ -1,38 +1,23 @@
 import java.util.Scanner;
 
-/**
- * Modul 7: Graph (MST & BFS/DFS)
- * Menghitung rute distribusi antar-gudang cabang dengan total jarak terpendek
- * menggunakan Minimum Spanning Tree (Prim / Kruskal) serta memeriksa keterhubungan jalur (BFS / DFS).
- *
- * PANDUAN ANGGOTA 7:
- * - Representasikan graf berbobot tak berarah (Adjacency Matrix atau Adjacency List).
- * - Operasi wajib:
- *   1. Tambah/tampilkan cabang gudang (vertex) dan jalur distribusi beserta jarak km (edge).
- *   2. Hitung Minimum Spanning Tree (Prim atau Kruskal) dan total jarak minimumnya.
- *   3. Cek keterhubungan antar cabang / traversal rute menggunakan BFS atau DFS.
- * - JANGAN ubah nama class `BranchRouteGraph` dan signature `public static void run(Scanner scanner)`.
- */
+// Menghitung rute distribusi antar-gudang cabang dengan total jarak terpendek
+// menggunakan Minimum Spanning Tree (Prim / Kruskal) serta memeriksa keterhubungan jalur (BFS / DFS).
+// Implementasi manual Graph (Adjacency Matrix atau Adjacency List).
+// JANGAN ubah nama class `BranchRouteGraph` dan signature `public static void run(Scanner scanner)`.
 public class BranchRouteGraph {
 
     // TODO: Definisikan struktur Graph (vertex cabang, edge berbobot jarak), MST (Prim/Kruskal), dan BFS/DFS
 
-    /**
-     * Entry method yang dipanggil oleh Main.java.
-     * JANGAN ubah nama class dan signature method ini.
-     */
     public static void run(Scanner scanner) {
         boolean back = false;
         while (!back) {
-            System.out.println("\n----------------------------------------------------------");
-            System.out.println("  MODUL 7: RUTE ANTAR-CABANG (GRAPH: MST & BFS/DFS)");
-            System.out.println("----------------------------------------------------------");
+            System.out.println("\nRUTE DISTRIBUSI ANTAR-CABANG");
             System.out.println("1. Tampilkan Peta Cabang & Jalur Distribusi");
-            System.out.println("2. Tambah Jalur Antar-Cabang (Edge + Jarak)");
-            System.out.println("3. Hitung Rute Optimal (MST: Prim / Kruskal)");
-            System.out.println("4. Cek Keterhubungan Jalur Cabang (BFS / DFS)");
+            System.out.println("2. Tambah Jalur Antar-Cabang");
+            System.out.println("3. Hitung Rute Optimal");
+            System.out.println("4. Cek Keterhubungan Jalur Cabang");
             System.out.println("0. Kembali ke Menu Utama");
-            System.out.print("Pilih aksi (0-4): ");
+            System.out.print("Pilih menu: ");
 
             String input = scanner.nextLine().trim();
             switch (input) {
@@ -61,7 +46,7 @@ public class BranchRouteGraph {
         }
     }
 
-    /** Disediakan agar modul ini dapat diuji mandiri dengan `java BranchRouteGraph`. */
+    // Untuk keperluan test run
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
             run(scanner);

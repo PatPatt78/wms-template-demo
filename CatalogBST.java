@@ -1,36 +1,23 @@
 import java.util.Scanner;
 
-/**
- * Modul 4: Binary Search Tree (BST)
- * Menata hirarki katalog barang berdasarkan rentang harga atau bobot paket
- * untuk pemrosesan in-order traversal (terurut naik secara otomatis).
- *
- * PANDUAN ANGGOTA 4:
- * - Implementasikan BST manual menggunakan Node (left, right) berbasis harga atau bobot.
- * - Operasi wajib: insert node barang, search berdasarkan harga/bobot atau filter rentang,
- *   delete node (opsional/nilai tambah), dan tampilkan katalog dengan In-Order Traversal.
- * - JANGAN ubah nama class `CatalogBST` dan signature `public static void run(Scanner scanner)`.
- */
+// Menata hirarki katalog barang berdasarkan rentang harga atau bobot paket
+// untuk pemrosesan in-order traversal (terurut naik secara otomatis).
+// Implementasi manual Binary Search Tree (BST) menggunakan Node (left & right).
+// JANGAN ubah nama class `CatalogBST` dan signature `public static void run(Scanner scanner)`.
 public class CatalogBST {
 
     // TODO: Definisikan BSTNode (namaBarang, harga/bobot, left, right) dan root
 
-    /**
-     * Entry method yang dipanggil oleh Main.java.
-     * JANGAN ubah nama class dan signature method ini.
-     */
     public static void run(Scanner scanner) {
         boolean back = false;
         while (!back) {
-            System.out.println("\n----------------------------------------------------------");
-            System.out.println("  MODUL 4: HIRARKI KATALOG BARANG (BINARY SEARCH TREE)");
-            System.out.println("----------------------------------------------------------");
-            System.out.println("1. Tambah Barang ke Katalog (Insert BST)");
-            System.out.println("2. Tampilkan Katalog Terurut (In-Order Traversal)");
+            System.out.println("\nHIERARKI KATALOG BARANG");
+            System.out.println("1. Tambah Barang ke Katalog");
+            System.out.println("2. Tampilkan Katalog Terurut");
             System.out.println("3. Cari Barang / Filter Rentang Harga atau Bobot");
-            System.out.println("4. Hapus Barang dari Katalog (Delete BST)");
+            System.out.println("4. Hapus Barang dari Katalog");
             System.out.println("0. Kembali ke Menu Utama");
-            System.out.print("Pilih aksi (0-4): ");
+            System.out.print("Pilih menu: ");
 
             String input = scanner.nextLine().trim();
             switch (input) {
@@ -59,7 +46,7 @@ public class CatalogBST {
         }
     }
 
-    /** Disediakan agar modul ini dapat diuji mandiri dengan `java CatalogBST`. */
+    // Untuk keperluan test run
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
             run(scanner);

@@ -1,9 +1,5 @@
 import java.util.Scanner;
 
-/**
- * Main entrypoint for Sistem Logistik & Gudang Pintar (Smart Warehouse & Logistics).
- * Menghubungkan 7 modul algoritma dan struktur data ke dalam satu menu terpadu.
- */
 public class Main {
 
     public static void main(String[] args) {
@@ -12,7 +8,7 @@ public class Main {
 
         while (running) {
             printMainMenu();
-            int choice = readInt(scanner, "Pilih menu (0-7): ");
+            int choice = readInt(scanner, "Pilih menu: ");
 
             switch (choice) {
                 case 1:
@@ -49,9 +45,7 @@ public class Main {
     }
 
     private static void printMainMenu() {
-        System.out.println("\n==========================================================");
-        System.out.println("     SISTEM MANAJEMEN LOGISTIK & GUDANG PINTAR (WMS)      ");
-        System.out.println("==========================================================");
+        System.out.println("\nSISTEM MANAJEMEN LOGISTIK & GUDANG PINTAR");
         System.out.println("1. Antrian Truk Loading Dock       ");
         System.out.println("2. Tumpukan Kontainer Gudang       ");
         System.out.println("3. Database Stok SKU / Barcode     ");
@@ -60,13 +54,10 @@ public class Main {
         System.out.println("6. Lacak Nomor Resi / ID Paket     ");
         System.out.println("7. Rute Distribusi Antar-Cabang    ");
         System.out.println("0. Keluar");
-        System.out.println("==========================================================");
     }
 
-    /**
-     * Membaca input bilangan bulat dengan validasi agar program tidak crash
-     * jika pengguna memasukkan huruf atau karakter non-angka.
-     */
+    // Membaca input bilangan bulat dengan validasi agar program tidak crash
+    // jika pengguna memasukkan huruf atau karakter non-angka.
     static int readInt(Scanner scanner, String prompt) {
         while (true) {
             System.out.print(prompt);
